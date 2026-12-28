@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit TelecomOperator{% endblock %}
+
+{% block body %}
+    <h1>Edit TelecomOperator</h1>
+
+    {{ include('telecom/telecom_operator/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_telecom_operator_index') }}">back to list</a>
+
+    {{ include('telecom_operator/_delete_form.html.twig') }}
+{% endblock %}

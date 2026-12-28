@@ -22,9 +22,6 @@ class TelecomOperator
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     private ?string $contact = null;
-    #[ORM\Column(type: 'text', nullable: true)]
-    #[Assert\Length(max: 10000)]
-    private ?string $notes = null;
     #[ORM\OneToMany(targetEntity: TelecomSubscription::class, mappedBy: 'operator')]
     private Collection $subscriptions;
 
@@ -34,8 +31,6 @@ class TelecomOperator
     public function setName(string $name): static { $this->name = $name; return $this; }
     public function getContact(): ?string { return $this->contact; }
     public function setContact(?string $contact): static { $this->contact = $contact; return $this; }
-    public function getNotes(): ?string { return $this->notes; }
-    public function setNotes(?string $notes): static { $this->notes = $notes; return $this; }
     /** @return Collection<int, TelecomSubscription> */
     public function getSubscriptions(): Collection { return $this->subscriptions; }
     public function addSubscription(TelecomSubscription $subscription): static

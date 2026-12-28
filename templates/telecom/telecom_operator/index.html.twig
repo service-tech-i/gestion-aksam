@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}TelecomOperator index{% endblock %}
+
+{% block body %}
+    <h1>TelecomOperator index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Notes</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for telecom_operator in telecom_operators %}
+            <tr>
+                <td>{{ telecom_operator.id }}</td>
+                <td>{{ telecom_operator.name }}</td>
+                <td>{{ telecom_operator.contact }}</td>
+                <td>
+                    <a href="{{ path('app_telecom_operator_show', {'id': telecom_operator.id}) }}">show</a>
+                    <a href="{{ path('app_telecom_operator_edit', {'id': telecom_operator.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_telecom_operator_new') }}">Create new</a>
+{% endblock %}

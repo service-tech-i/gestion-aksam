@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New TelecomOperator{% endblock %}
+
+{% block body %}
+    <h1>Create new TelecomOperator</h1>
+
+    {{ include('telecom/telecom_operator/_form.html.twig') }}
+
+    <a href="{{ path('app_telecom_operator_index') }}">back to list</a>
+{% endblock %}

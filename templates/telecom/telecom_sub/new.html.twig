@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel abonnement{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Ajouter un abonnement télécom</h1>
+
+    {{ include('telecom/telecom_sub/_form.html.twig') }}
+
+    <a href="{{ path('app_telecom_subscription_index') }}">Retour à la liste</a>
+</div>
+{% endblock %}

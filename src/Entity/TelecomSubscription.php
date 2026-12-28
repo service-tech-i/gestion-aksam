@@ -39,9 +39,6 @@ class TelecomSubscription
     #[ORM\Column(length: 30)]
     #[Assert\NotBlank]
     private string $status = 'ACTIVE';
-    #[ORM\Column(type: 'text', nullable: true)]
-    #[Assert\Length(max: 10000)]
-    private ?string $notes = null;
     #[ORM\ManyToOne(inversedBy: 'subscriptions')]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?TelecomOperator $operator = null;
@@ -64,8 +61,6 @@ class TelecomSubscription
     public function setPrice(string $price): static { $this->price = $price; return $this; }
     public function getStatus(): string { return $this->status; }
     public function setStatus(string $status): static { $this->status = $status; return $this; }
-    public function getNotes(): ?string { return $this->notes; }
-    public function setNotes(?string $notes): static { $this->notes = $notes; return $this; }
     public function getOperator(): ?TelecomOperator { return $this->operator; }
     public function setOperator(?TelecomOperator $operator): static { $this->operator = $operator; return $this; }
 }

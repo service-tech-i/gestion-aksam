@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'abonnement{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Modifier l'abonnement</h1>
+
+    {{ include('telecom/telecom_sub/_form.html.twig', {
+        button_label: 'Modifier'
+    }) }}
+
+    <a href="{{ path('app_telecom_subscription_index') }}">Retour à la liste</a>
+</div>
+{% endblock %}
