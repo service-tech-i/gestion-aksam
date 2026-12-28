@@ -30,6 +30,7 @@
                         <th>Expiration Date</th>
                         <th>Days Remaining</th>
                         <th>Status</th>
+                        <th>Hosting</th>
                         <th class="text-end">Actions</th>
                     </tr>
                 </thead>
@@ -62,6 +63,11 @@
                                 <span class="badge bg-success">Active</span>
                             {% endif %}
                         </td>
+
+                        <td>
+                            {{ domain.hosting ? domain.hosting.name : 'Non Attribue' }}
+                        </td>
+
 
                         <td class="text-end">
                             <a href="{{ path('app_domain_edit', {id: domain.id}) }}"

@@ -9,6 +9,8 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use App\Entity\HostingExpiration;
 
 class DomainType extends AbstractType
 {
@@ -30,13 +32,13 @@ class DomainType extends AbstractType
                 'input' => 'datetime_immutable',
                 'attr' => ['class' => 'form-control'],
             ])
-            ->add('notes', TextareaType::class, [
-                'label' => 'Notes',
-                'required' => false,
-                'attr' => [
-                    'rows' => 4,
-                    'class' => 'form-control',
-                ],
+        
+            ->add('hosting', EntityType::class, [
+                'label' => 'Hosting',
+                'class' => HostingExpiration::class,
+                'choice_label' => 'name',
+                'required' => true,
+                'attr' => ['class' => 'form-control'],
             ]);
     }
 

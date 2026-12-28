@@ -6,6 +6,7 @@ use App\Repository\DomainRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
+use App\Entity\HostingExpiration;
 
 #[ORM\Entity(repositoryClass: DomainRepository::class)]
 #[ORM\Table(name: 'domain')]
@@ -24,10 +25,7 @@ class Domain
     #[ORM\Column(type: 'date_immutable')]
     #[Assert\NotNull]
     private \DateTimeImmutable $expirationDate;
-    #[ORM\Column(type: 'text', nullable: true)]
-    #[Assert\Length(max: 10000)]
-    private ?string $notes = null;
-    #[ORM\Column]
+    #[ORM\Column(type: 'datetime_immutable')]
     private \DateTimeImmutable $createdAt;
     #[ORM\Column]
     private \DateTimeImmutable $updatedAt;
@@ -46,6 +44,20 @@ class Domain
         $this->createdAt = $this->createdAt ?? $now;
         $this->updatedAt = $now;
     }
+#[ORM\ManyToOne]
+#[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+private ?HostingExpiration $hosting = null;
+
+public function getHosting(): ?HostingExpiration
+{
+    return $this->hosting;
+}
+
+public function setHosting(?HostingExpiration $hosting): static
+{
+    $this->hosting = $hosting;
+    return $this;
+}
 
     #[ORM\PreUpdate]
     public function onPreUpdate(): void { $this->updatedAt = new \DateTimeImmutable(); }
@@ -55,10 +67,9 @@ class Domain
     public function setName(string $name): static { $this->name = $name; return $this; }
     public function getExpirationDate(): \DateTimeImmutable { return $this->expirationDate; }
     public function setExpirationDate(\DateTimeImmutable $expirationDate): static { $this->expirationDate = $expirationDate; return $this; }
-    public function getNotes(): ?string { return $this->notes; }
-    public function setNotes(?string $notes): static { $this->notes = $notes; return $this; }
     public function getCreatedAt(): \DateTimeImmutable { return $this->createdAt; }
     public function setCreatedAt(\DateTimeImmutable $createdAt): static { $this->createdAt = $createdAt; return $this; }
     public function getUpdatedAt(): \DateTimeImmutable { return $this->updatedAt; }
     public function setUpdatedAt(\DateTimeImmutable $updatedAt): static { $this->updatedAt = $updatedAt; return $this; }
 }
+
