@@ -15,6 +15,7 @@
         <a href="{{ path('app_domain_new') }}" class="btn btn-primary">
             + Add Domain
         </a>
+        
     </div>
 
     {% for message in app.flashes('success') %}
@@ -67,6 +68,11 @@
                         <td>
                             {{ domain.hosting ? domain.hosting.name : 'Non Attribue' }}
                         </td>
+                          <a href="{{ path('app_alert_setup', { type: 'DOMAIN',id: domain.id }) }}" 
+                                class="btn btn-primary">
+                                 <i class="fas fa-bell"></i>
+                                     Setup Notifications
+                        </a>
 
 
                         <td class="text-end">

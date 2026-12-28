@@ -65,6 +65,11 @@
                             <a href="{{ path('app_hosting_show', {id: hosting.id}) }}">
                                 Voir les domaines
                             </a>
+                                  <a href="{{ path('app_alert_setup', {type: 'HOSTING',id: hosting.id}) }}" 
+                                  class="btn btn-primary">
+                                    <i class="fas fa-bell"></i>
+                                        Setup Notifications
+                                    </a>
 
                             <form method="post"
                                   action="{{ path('app_hosting_delete', {id: hosting.id}) }}"

@@ -1,0 +1,126 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Setup Notifications{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h1>Setup Notifications</h1>
+
+    <div class="card p-3 mb-4">
+        <h4>
+            {{ resource.name }}
+        </h4>
+
+        <p>
+            Resource type: {{ resourceType }}
+        </p>
+
+        <p>
+            Expiration date:
+            {{ resource.expirationDate|date('d/m/Y') }}
+        </p>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {{ form_start(form) }}
+
+        <div class="card p-4">
+
+            <h4>Notification settings</h4>
+
+            {{ form_row(form.enabled) }}
+
+            {{ form_row(form.notificationTime) }}
+
+            {{ form_row(form.timezone) }}
+
+            <hr>
+
+            <h5>Days before expiration</h5>
+
+            <div
+                id="alert-days"
+                data-prototype="{{ form_row(form.days.vars.prototype)|e('html_attr') }}"
+            >
+                {% for day in form.days %}
+                    <div class="alert-day mb-2">
+                        {{ form_row(day) }}
+
+                        <button
+                            type="button"
+                            class="btn btn-danger btn-sm remove-day"
+                        >
+                            Remove
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {{ form_errors(form.days) }}
+
+            <button
+                type="button"
+                id="add-day"
+                class="btn btn-secondary mt-2"
+            >
+                + Add delay
+            </button>
+
+            <hr>
+
+            <button type="submit" class="btn btn-primary">
+                Save Notification Settings
+            </button>
+
+        </div>
+
+    {{ form_end(form) }}
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const container = document.getElementById('alert-days');
+    const addButton = document.getElementById('add-day');
+
+    let index = container.querySelectorAll('.alert-day').length;
+
+    addButton.addEventListener('click', function () {
+
+        let prototype = container.dataset.prototype;
+
+        prototype = prototype.replace(/__name__/g, index);
+
+        const wrapper = document.createElement('div');
+
+        wrapper.classList.add('alert-day', 'mb-2');
+
+        wrapper.innerHTML = prototype +
+            '<button type="button" class="btn btn-danger btn-sm remove-day">Remove</button>';
+
+        container.appendChild(wrapper);
+
+        index++;
+    });
+
+    container.addEventListener('click', function (event) {
+
+        if (event.target.classList.contains('remove-day')) {
+            event.target.closest('.alert-day').remove();
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}
