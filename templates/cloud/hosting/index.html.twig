@@ -62,6 +62,10 @@
                                 Edit
                             </a>
 
+                            <a href="{{ path('app_hosting_show', {id: hosting.id}) }}">
+                                Voir les domaines
+                            </a>
+
                             <form method="post"
                                   action="{{ path('app_hosting_delete', {id: hosting.id}) }}"
                                   class="d-inline"

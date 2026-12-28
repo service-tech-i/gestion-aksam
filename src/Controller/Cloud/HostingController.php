@@ -22,6 +22,8 @@ class HostingController extends AbstractController
             'expirationDate' => 'ASC',
         ]);
 
+    
+
         $today = new \DateTimeImmutable('today');
         $hostingRows = [];
 
@@ -113,4 +115,13 @@ class HostingController extends AbstractController
 
         return $this->redirectToRoute('app_hosting_index');
     }
+
+    #[Route('/{id}', name: 'app_hosting_show', methods: ['GET'])]
+    public function show(HostingExpiration $hosting): Response
+{
+    return $this->render('cloud/hosting/show.html.twig', [
+        'hosting' => $hosting,
+        'domains' => $hosting->getDomains(),
+    ]);
+}
 }

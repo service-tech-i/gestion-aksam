@@ -5,7 +5,6 @@ namespace App\Form;
 use App\Entity\HostingExpiration;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -33,11 +32,6 @@ class HostingExpirationType extends AbstractType
                 'label' => 'Expiration date',
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
-            ])
-            ->add('notes', TextareaType::class, [
-                'label' => 'Notes',
-                'required' => false,
-                'attr' => ['rows' => 4],
             ]);
     }
 
