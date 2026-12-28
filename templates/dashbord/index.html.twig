@@ -1,0 +1,68 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - IT Monitor Hub{% endblock %}
+
+{% block body %}
+<div class="container-fluid p-4">
+
+    <h2 class="mb-4">Dashboard</h2>
+
+    {# CLOUD #}
+    <h4 class="mb-3">☁️ Cloud</h4>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5>Domains</h5>
+                <h2>{{ totalDomains }}</h2>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5>Hosting</h5>
+                <h2>{{ totalHosting }}</h2>
+            </div>
+        </div>
+    </div>
+
+    {# TELEPHONIQUE #}
+    <h4 class="mb-3">📱 Téléphonique</h4>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5>Abonnements téléphoniques</h5>
+                <h2>{{ totalSubscriptions }}</h2>
+            </div>
+        </div>
+    </div>
+
+    {# MATERIELS #}
+    <h4 class="mb-3">💻 Matériels</h4>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5>Devices</h5>
+                <h2>{{ totalDevices }}</h2>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5>Employees</h5>
+                <h2>{{ totalEmployees }}</h2>
+            </div>
+        </div>
+    </div>
+
+    {# TEST #}
+    <h4 class="mb-3">🧪 Test</h4>
+    <div class="row g-3 mb-4">
+        <div class="col-md-12">
+            <div class="card shadow-sm p-3">
+                <h5>Website Monitoring</h5>
+                <p>Tests de disponibilité des sites web.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

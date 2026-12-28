@@ -1,0 +1,24 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Add Hosting{% endblock %}
+
+{% block body %}
+<div class="container p-4">
+    <h2 class="mb-4">Add Hosting</h2>
+
+    <div class="card shadow-sm border-0 p-4">
+        {{ form_start(form) }}
+            {{ form_row(form.name) }}
+            {{ form_row(form.plan) }}
+            {{ form_row(form.expirationDate) }}
+            {{ form_row(form.notes) }}
+
+            <button class="btn btn-primary">Save Hosting</button>
+            <a href="{{ path('app_hosting_index') }}" class="btn btn-secondary">
+                Cancel
+            </a>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
