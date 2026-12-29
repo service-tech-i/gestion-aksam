@@ -556,6 +556,12 @@
                 </a>
             </div>
         </details>
+        {% if is_granted('ROLE_ADMIN') %}
+    <a href="{{ path('app_admin_user_index') }}">
+        <i class="bi bi-people"></i>
+        Gestion des utilisateurs
+    </a>
+{% endif %}
 
         {% set isWebsiteRoute = currentRoute starts with 'app_website_' %}
         <details class="nav-group" {% if isWebsiteRoute %}open{% endif %}>

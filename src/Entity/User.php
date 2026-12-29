@@ -44,6 +44,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\OneToMany(targetEntity: ExpirationAlertPolicy::class, mappedBy: 'user', orphanRemoval: false)]
     private Collection $expirationAlertPolicies;
+    #[ORM\Column(options: ['default' => true])]
+    private bool $isActive = true;
 
     public function __construct()
     {
@@ -164,4 +166,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+    public function isActive(): bool
+{
+    return $this->isActive;
+}
+
+public function setIsActive(bool $isActive): static
+{
+    $this->isActive = $isActive;
+
+    return $this;
+}
 }
