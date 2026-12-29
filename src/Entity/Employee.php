@@ -33,10 +33,6 @@ class Employee
     #[ORM\Column(length: 50, nullable: true)]
     #[Assert\Length(max: 50)]
     private ?string $phone = null;
-    #[ORM\Column(length: 100)]
-    #[Assert\NotBlank]
-    #[Assert\Length(max: 100)]
-    private string $position = '';
     #[ORM\Column(length: 30)]
     #[Assert\NotBlank]
     private string $status = 'ACTIVE';
@@ -65,8 +61,6 @@ class Employee
     public function setEmail(string $email): static { $this->email = $email; return $this; }
     public function getPhone(): ?string { return $this->phone; }
     public function setPhone(?string $phone): static { $this->phone = $phone; return $this; }
-    public function getPosition(): string { return $this->position; }
-    public function setPosition(string $position): static { $this->position = $position; return $this; }
     public function getStatus(): string { return $this->status; }
     public function setStatus(string $status): static { $this->status = $status; return $this; }
     public function getCreatedAt(): \DateTimeImmutable { return $this->createdAt; }

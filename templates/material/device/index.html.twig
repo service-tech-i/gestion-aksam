@@ -1,0 +1,91 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Matériels{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Matériels</h1>
+        <a href="{{ path('app_device_new') }}" class="btn btn-primary">
+            Ajouter un matériel
+        </a>
+    </div>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'danger' ? 'danger' : 'success' }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Référence</th>
+                <th>Modèle</th>
+                <th>Numéro de série</th>
+                <th>Catégorie</th>
+                <th>Employé</th>
+                <th>Département</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for device in devices %}
+            <tr>
+                <td>{{ device.assetReference }}</td>
+                <td>{{ device.model ?? '-' }}</td>
+                <td>{{ device.serialNumber ?? '-' }}</td>
+                <td>{{ device.category.name }}</td>
+                <td>
+                    {% if device.employee %}
+                        {{ device.employee.firstName }} {{ device.employee.lastName }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ device.department ? device.department.name : '-' }}</td>
+                <td>
+                    {% set statuses = {
+                        'AVAILABLE': 'Disponible',
+                        'ASSIGNED': 'Affecté',
+                        'IN_REPAIR': 'En réparation',
+                        'RETIRED': 'Retiré'
+                    } %}
+
+                    {{ statuses[device.status] ?? device.status }}
+                </td>
+                <td>
+                    <a href="{{ path('app_device_edit', {id: device.id}) }}"
+                       class="btn btn-sm btn-warning">
+                        Modifier
+                    </a>
+
+                    <form method="post"
+                          action="{{ path('app_device_delete', {id: device.id}) }}"
+                          class="d-inline"
+                          onsubmit="return confirm('Supprimer ce matériel ?');">
+                        <input type="hidden" name="_token"
+                               value="{{ csrf_token('delete_device_' ~ device.id) }}">
+                        <button class="btn btn-sm btn-danger">
+                            Supprimer
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8" class="text-center">
+                    Aucun matériel enregistré.
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
