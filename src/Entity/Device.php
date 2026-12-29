@@ -54,7 +54,7 @@ class Device
     public function getCategory(): ?DeviceCategory { return $this->category; }
     public function setCategory(?DeviceCategory $category): static { $this->category = $category; return $this; }
     public function getEmployee(): ?Employee { return $this->employee; }
-    public function setEmployee(?Employee $employee): static { $this->employee = $employee; return $this; }
+    public function setEmployee(?Employee $employee): static { $this->employee = $employee; $this->department = $employee?->getDepartment(); return $this; }
     public function getDepartment(): ?Department { return $this->department; }
     public function setDepartment(?Department $department): static { $this->department = $department; return $this; }
 }

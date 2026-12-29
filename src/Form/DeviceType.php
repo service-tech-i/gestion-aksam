@@ -5,7 +5,6 @@ namespace App\Form;
 use App\Entity\Device;
 use App\Entity\DeviceCategory;
 use App\Entity\Employee;
-use App\Entity\Department;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -52,13 +51,6 @@ class DeviceType extends AbstractType
                     $employee->getFirstName().' '.$employee->getLastName(),
                 'label' => 'Employé affecté',
                 'placeholder' => 'Aucun employé',
-                'required' => false,
-            ])
-            ->add('department', EntityType::class, [
-                'class' => Department::class,
-                'choice_label' => 'name',
-                'label' => 'Département',
-                'placeholder' => 'Aucun département',
                 'required' => false,
             ]);
     }
