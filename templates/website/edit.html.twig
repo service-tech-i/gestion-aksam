@@ -1,0 +1,23 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un site{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2>Modifier {{ website.url }}</h2>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+
+        <button class="btn btn-primary mt-3">
+            Enregistrer les modifications
+        </button>
+
+        <a href="{{ path('app_website_index') }}"
+           class="btn btn-secondary mt-3">
+            Retour
+        </a>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Controller\Test;
+
+use App\Entity\Website;
+use App\Entity\WebsiteSchedule;
+use App\Form\WebsiteType;
+use App\Form\WebsiteScheduleType;
+use App\Repository\WebsiteRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+#[Route('/websites', name: 'app_website_')]
+class WebsiteController extends AbstractController
+{
+    #[Route('/', name: 'index')]
+    public function index(WebsiteRepository $repository): Response
+    {
+        return $this->render('website/index.html.twig', [
+            'websites' => $repository->findAll(),
+        ]);
+    }
+
+    #[Route('/new', name: 'new')]
+    public function new(
+        Request $request,
+        EntityManagerInterface $em
+    ): Response {
+        $website = new Website();
+
+        $form = $this->createForm(WebsiteType::class, $website);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($website);
+            $em->flush();
+
+            return $this->redirectToRoute('app_website_index');
+        }
+
+        return $this->render('website/new.html.twig', [
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}/edit', name: 'edit')]
+    public function edit(
+        Website $website,
+        Request $request,
+        EntityManagerInterface $em
+    ): Response {
+        $form = $this->createForm(WebsiteType::class, $website);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+
+            return $this->redirectToRoute('app_website_index');
+        }
+
+        return $this->render('website/edit.html.twig', [
+            'website' => $website,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}/schedule/new', name: 'schedule_new')]
+    public function addSchedule(
+        Website $website,
+        Request $request,
+        EntityManagerInterface $em
+    ): Response {
+        $schedule = new WebsiteSchedule();
+        $website->addSchedule($schedule);
+
+        $form = $this->createForm(
+            WebsiteScheduleType::class,
+            $schedule
+        );
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($schedule);
+            $em->flush();
+
+            return $this->redirectToRoute('app_website_index');
+        }
+
+        return $this->render('website/schedule.html.twig', [
+            'website' => $website,
+            'form' => $form,
+        ]);
+    }
+}
