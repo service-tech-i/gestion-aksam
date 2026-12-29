@@ -49,7 +49,7 @@ class Device
     private ?string $notes = null;
 
     #[ORM\ManyToOne(inversedBy: 'devices')]
-    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private DeviceCategory $category;
 
     #[ORM\ManyToOne(inversedBy: 'devices')]
@@ -80,8 +80,8 @@ class Device
     public function setStatus(string $status): static { $this->status = $status; return $this; }
     public function getNotes(): ?string { return $this->notes; }
     public function setNotes(?string $notes): static { $this->notes = $notes; return $this; }
-    public function getCategory(): DeviceCategory { return $this->category; }
-    public function setCategory(DeviceCategory $category): static { $this->category = $category; return $this; }
+    public function getCategory(): ?DeviceCategory { return $this->category; }
+    public function setCategory(?DeviceCategory $category): static { $this->category = $category; return $this; }
     public function getEmployee(): ?Employee { return $this->employee; }
     public function setEmployee(?Employee $employee): static { $this->employee = $employee; return $this; }
     public function getDepartment(): ?Department { return $this->department; }

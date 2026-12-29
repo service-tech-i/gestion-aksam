@@ -7,8 +7,10 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: DeviceCategoryRepository::class)]
+#[UniqueEntity('name', message: 'This device category name is already in use.')]
 class DeviceCategory
 {
     #[ORM\Id]
@@ -46,4 +48,5 @@ class DeviceCategory
         $this->devices->removeElement($device);
         return $this;
     }
+    
 }
