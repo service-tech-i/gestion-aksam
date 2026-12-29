@@ -29,6 +29,9 @@ class WebsiteCheck
     #[ORM\ManyToOne(inversedBy: 'checks')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Website $website = null;
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    private ?WebsiteSchedule $schedule = null;
 
     public function __construct() { $this->checkedAt = new \DateTimeImmutable(); }
     public function getId(): ?int { return $this->id; }
@@ -44,4 +47,6 @@ class WebsiteCheck
     public function setErrorMessage(?string $errorMessage): static { $this->errorMessage = $errorMessage; return $this; }
     public function getWebsite(): ?Website { return $this->website; }
     public function setWebsite(?Website $website): static { $this->website = $website; return $this; }
+    public function getSchedule(): ?WebsiteSchedule { return $this->schedule; }
+    public function setSchedule(?WebsiteSchedule $schedule): static { $this->schedule = $schedule; return $this; }
 }

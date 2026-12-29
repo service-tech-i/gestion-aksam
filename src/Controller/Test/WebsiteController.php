@@ -12,17 +12,37 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Repository\WebsiteCheckRepository;
 
 #[Route('/websites', name: 'app_website_')]
 class WebsiteController extends AbstractController
 {
-    #[Route('/', name: 'index')]
-    public function index(WebsiteRepository $repository): Response
-    {
-        return $this->render('website/index.html.twig', [
-            'websites' => $repository->findAll(),
-        ]);
+    
+#[Route('/', name: 'index')]
+public function index(
+    WebsiteRepository $repository,
+    WebsiteCheckRepository $checkRepository
+): Response {
+    $websites = $repository->findAll();
+
+    $latestChecks = [];
+
+    foreach ($websites as $website) {
+        foreach ($website->getSchedules() as $schedule) {
+            $latestChecks[$schedule->getId()] =
+                $checkRepository->findOneBy(
+                    ['schedule' => $schedule],
+                    ['checkedAt' => 'DESC']
+                );
+        }
     }
+
+    return $this->render('website/index.html.twig', [
+        'websites' => $websites,
+        'latestChecks' => $latestChecks,
+    ]);
+}
+
 
     #[Route('/new', name: 'new')]
     public function new(

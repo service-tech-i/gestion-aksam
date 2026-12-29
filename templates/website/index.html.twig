@@ -37,17 +37,36 @@
                             </a>
                         </td>
 
-                        <td>
-                            {% for schedule in website.schedules %}
-                                <span class="badge bg-secondary">
-                                    {{ schedule.checkTime|date('H:i') }}
-                                </span>
-                            {% else %}
-                                <span class="text-muted">
-                                    Aucun horaire
-                                </span>
-                            {% endfor %}
-                        </td>
+                        
+<td>
+    {% for schedule in website.schedules %}
+        <div class="mb-2">
+            <strong>{{ schedule.checkTime|date('H:i') }}</strong>
+
+            {% set check = latestChecks[schedule.id] ?? null %}
+
+            {% if check %}
+                {% if check.isAvailable %}
+                    <span class="badge bg-success">Valide</span>
+                {% else %}
+                    <span class="badge bg-danger">Non valide</span>
+                {% endif %}
+
+                <small class="text-muted d-block">
+                    {{ check.checkedAt|date('d/m/Y H:i') }}
+                    {% if check.responseTime is not null %}
+                        · {{ check.responseTime }} ms
+                    {% endif %}
+                </small>
+            {% else %}
+                <span class="badge bg-secondary">En attente</span>
+            {% endif %}
+        </div>
+    {% else %}
+        <span class="text-muted">Aucun horaire</span>
+    {% endfor %}
+</td>
+
 
                         <td>
                             {% if website.isActive %}
