@@ -1,68 +1,127 @@
 
 {% extends 'base.html.twig' %}
 
-{% block title %}Dashboard - IT Monitor Hub{% endblock %}
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Vue d'ensemble{% endblock %}
 
 {% block body %}
-<div class="container-fluid p-4">
 
-    <h2 class="mb-4">Dashboard</h2>
+<div class="page-heading">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Bienvenue sur votre espace de Gestion</p>
+    </div>
+</div>
 
-    {# CLOUD #}
-    <h4 class="mb-3">☁️ Cloud</h4>
-    <div class="row g-3 mb-4">
-        <div class="col-md-6">
-            <div class="card shadow-sm p-3">
-                <h5>Domains</h5>
-                <h2>{{ totalDomains }}</h2>
+<h2 class="section-title">Vue globale</h2>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-label">Domaines</div>
+            <div class="stat-icon blue">☁</div>
+        </div>
+        <div class="stat-number">{{ totalDomains }}</div>
+        <div class="stat-label">Domaines enregistrés</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-label">Hébergements</div>
+            <div class="stat-icon purple">▤</div>
+        </div>
+        <div class="stat-number">{{ totalHosting }}</div>
+        <div class="stat-label">Hébergements enregistrés</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-label">Matériels</div>
+            <div class="stat-icon green">▣</div>
+        </div>
+        <div class="stat-number">{{ totalDevices }}</div>
+        <div class="stat-label">Équipements informatiques</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-label">Employés</div>
+            <div class="stat-icon orange">♙</div>
+        </div>
+        <div class="stat-number">{{ totalEmployees }}</div>
+        <div class="stat-label">Employés enregistrés</div>
+    </div>
+
+</div>
+
+<h2 class="section-title">Modules de gestion</h2>
+
+<div class="module-grid">
+
+    <div class="module-card">
+        <div class="module-header">
+            <div class="stat-icon blue">☁</div>
+            <div>
+                <h3>Cloud</h3>
+                <p>Gestion des domaines et hébergements</p>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="card shadow-sm p-3">
-                <h5>Hosting</h5>
-                <h2>{{ totalHosting }}</h2>
-            </div>
+
+        <div class="module-value">
+            {{ totalDomains + totalHosting }}
+        </div>
+        <div class="module-description">
+            Ressources Cloud enregistrées
         </div>
     </div>
 
-    {# TELEPHONIQUE #}
-    <h4 class="mb-3">📱 Téléphonique</h4>
-    <div class="row g-3 mb-4">
-        <div class="col-md-6">
-            <div class="card shadow-sm p-3">
-                <h5>Abonnements téléphoniques</h5>
-                <h2>{{ totalSubscriptions }}</h2>
+    <div class="module-card">
+        <div class="module-header">
+            <div class="stat-icon purple">▣</div>
+            <div>
+                <h3>Téléphonique</h3>
+                <p>Gestion des abonnements</p>
             </div>
+        </div>
+
+        <div class="module-value">{{ totalSubscriptions }}</div>
+        <div class="module-description">
+            Abonnements téléphoniques enregistrés
         </div>
     </div>
 
-    {# MATERIELS #}
-    <h4 class="mb-3">💻 Matériels</h4>
-    <div class="row g-3 mb-4">
-        <div class="col-md-6">
-            <div class="card shadow-sm p-3">
-                <h5>Devices</h5>
-                <h2>{{ totalDevices }}</h2>
+    <div class="module-card">
+        <div class="module-header">
+            <div class="stat-icon green">▤</div>
+            <div>
+                <h3>Matériels</h3>
+                <p>Inventaire et affectation des équipements</p>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="card shadow-sm p-3">
-                <h5>Employees</h5>
-                <h2>{{ totalEmployees }}</h2>
-            </div>
+
+        <div class="module-value">
+            {{ totalDevices }} matériels
+        </div>
+        <div class="module-description">
+            {{ totalEmployees }} employés enregistrés
         </div>
     </div>
 
-    {# TEST #}
-    <h4 class="mb-3">🧪 Test</h4>
-    <div class="row g-3 mb-4">
-        <div class="col-md-12">
-            <div class="card shadow-sm p-3">
-                <h5>Website Monitoring</h5>
-                <p>Tests de disponibilité des sites web.</p>
+    <div class="module-card">
+        <div class="module-header">
+            <div class="stat-icon orange">◎</div>
+            <div>
+                <h3>Website Monitoring</h3>
+                <p>Supervision de la disponibilité des sites</p>
             </div>
+        </div>
+
+        <div class="module-description">
+            Surveillance automatique et historique des tests de disponibilité.
         </div>
     </div>
 
 </div>
+
 {% endblock %}
