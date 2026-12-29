@@ -1,38 +1,477 @@
-{% extends 'base.html.twig' %}
 
-{% block title %}Log in!{% endblock %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion</title>
 
-{% block body %}
-    <form method="post">
+    <link rel="icon" type="image/png"
+          href="{{ asset('images/aksam_assurances.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #f3f6fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(20, 36, 58, .10);
+        }
+
+        /* LEFT PANEL */
+        .login-brand {
+            background: #14243a;
+            padding: 55px 45px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-brand::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, .13);
+            bottom: -130px;
+            right: -120px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo {
+            width: 220px;
+            height: 137px;
+            background: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+            margin: 55px 0;
+        }
+
+        .brand-content h1 {
+            font-size: 37px;
+            line-height: 1.3;
+            letter-spacing: -1.3px;
+            margin-bottom: 20px;
+        }
+
+        .brand-content p {
+            color: #b6c5d8;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 370px;
+        }
+
+        .brand-features {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+            margin-top: 35px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #e0e9f5;
+        }
+
+        .feature-icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(37, 99, 235, .2);
+            color: #60a5fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-footer {
+            color: #8fa4be;
+            font-size: 11px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* RIGHT PANEL */
+        .login-form-section {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 35px;
+        }
+
+        .form-heading .welcome {
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 13px;
+        }
+
+        .form-heading h2 {
+            color: #172b4d;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: #8492a6;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #263b57;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 49px;
+            border: 1px solid #e1e7ef;
+            border-radius: 9px;
+            padding: 0 15px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: .2s;
+            color: #172b4d;
+            background: white;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #aab5c3;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #8492a6;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 27px;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+        }
+
+        .remember input {
+            accent-color: #2563eb;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 49px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .2s;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, .20);
+        }
+
+        .login-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 27px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .login-error {
+            padding: 13px 15px;
+            border-radius: 9px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        @media(max-width: 750px) {
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .login-brand {
+                padding: 30px;
+                min-height: 250px;
+            }
+
+            .brand-logo {
+                width: 180px;
+                height: 112px;
+            }
+
+            .brand-content {
+                margin: 35px 0 10px;
+            }
+
+            .brand-content h1 {
+                font-size: 27px;
+            }
+
+            .brand-features,
+            .brand-footer {
+                display: none;
+            }
+
+            .login-form-section {
+                padding: 40px 30px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            body {
+                padding: 10px;
+            }
+
+            .login-form-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <section class="login-brand">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="{{ asset('images/aksam_assurances.png') }}"
+                     alt="Aksam Assurances">
+            </div>
+        </div>
+
+        <div class="brand-content">
+            <h1>Everything under control.</h1>
+
+            <p>
+                Supervisez votre infrastructure informatique depuis
+                une seule plateforme. Gérez vos ressources, vos équipements
+                et vos services en toute simplicité.
+            </p>
+
+            <div class="brand-features">
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    Supervision centralisée
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">⌘</span>
+                    Gestion des ressources IT
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">◈</span>
+                    Alertes et notifications
+                </div>
+            </div>
+        </div>
+
+        <div class="brand-footer">
+            © {{ "now"|date("Y") }} Gestion_Aksam. Tous droits réservés.
+        </div>
+
+    </section>
+
+    <section class="login-form-section">
+
+        <div class="form-heading">
+            <div class="welcome">Bienvenue</div>
+            <h2>Connectez-vous</h2>
+            <p>Accédez à votre espace d'administration.</p>
+        </div>
+
         {% if error %}
-            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-        {% endif %}
-
-        {% if app.user %}
-            <div class="mb-3">
-                You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+            <div class="login-error">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
             </div>
         {% endif %}
 
-        <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-        <label for="username">Email</label>
-        <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
-        <label for="password">Password</label>
-        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
-        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+        <form method="post" action="{{ path('app_login') }}">
 
-        {#
-            Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
-            See https://symfony.com/doc/current/security/remember_me.html
+            <div class="form-group">
+                <label for="email">Adresse email</label>
 
-            <div class="checkbox mb-3">
-                <input type="checkbox" name="_remember_me" id="_remember_me">
-                <label for="_remember_me">Remember me</label>
+                <div class="input-wrapper">
+                    <input
+                        type="email"
+                        id="email"
+                        name="_username"
+                        value="{{ last_username }}"
+                        placeholder="name@company.com"
+                        autocomplete="email"
+                        required
+                        autofocus>
+                </div>
             </div>
-        #}
 
-        <button class="btn btn-lg btn-primary" type="submit">
-            Sign in
-        </button>
-    </form>
-{% endblock %}
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+
+                <div class="input-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="_password"
+                        placeholder="Entrez votre mot de passe"
+                        autocomplete="current-password"
+                        required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()">
+                        Afficher
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <label class="remember">
+                    <input type="checkbox" name="_remember_me">
+                    Se souvenir de moi
+                </label>
+            </div>
+
+            <input type="hidden"
+                   name="_csrf_token"
+                   value="{{ csrf_token('authenticate') }}">
+
+            <button type="submit" class="login-button">
+                Se connecter →
+            </button>
+
+        </form>
+
+        <div class="security-note">
+            <span>🔒</span>
+            Connexion sécurisée à votre plateforme
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById('password');
+        const button = document.querySelector('.password-toggle');
+
+        if (password.type === 'password') {
+            password.type = 'text';
+            button.textContent = 'Masquer';
+        } else {
+            password.type = 'password';
+            button.textContent = 'Afficher';
+        }
+    }
+</script>
+
+</body>
+</html>

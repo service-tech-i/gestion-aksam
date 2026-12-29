@@ -56,6 +56,7 @@
             display: flex;
             flex-direction: column;
             z-index: 100;
+            overflow-y: auto;
         }
 
         .brand {
@@ -116,6 +117,46 @@
 
         .nav-link.active {
             border-left: 3px solid #60a5fa;
+        }
+
+        .nav-group {
+            margin-bottom: 5px;
+        }
+
+        .nav-group > summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        .nav-group > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .nav-caret {
+            margin-left: auto;
+            font-size: 12px;
+            transition: transform .2s;
+        }
+
+        .nav-group[open] .nav-caret {
+            transform: rotate(180deg);
+        }
+
+        .nav-submenu {
+            margin: -1px 0 6px 31px;
+            padding-left: 8px;
+            border-left: 1px solid #304158;
+        }
+
+        .nav-submenu .nav-link {
+            gap: 8px;
+            padding: 9px 10px;
+            font-size: 12px;
+        }
+
+        .nav-submenu .nav-icon {
+            width: 13px;
+            font-size: 12px;
         }
 
         .nav-icon {
@@ -349,6 +390,16 @@
                 object-fit: contain;
             }
 
+            .nav-caret {
+                display: none;
+            }
+
+            .nav-submenu {
+                margin-left: 0;
+                padding-left: 0;
+                border-left: 0;
+            }
+
             .nav-label,
             .nav-text,
             .sidebar-footer {
@@ -407,30 +458,127 @@
 
         <div class="nav-label">Gestion</div>
 
-        <a href="cloud/domains/" class="nav-link">
-            <span class="nav-icon">☁</span>
-            <span class="nav-text">Cloud</span>
-        </a>
+        {% set currentRoute = app.request.attributes.get('_route') %}
+        {% set isCloudRoute = currentRoute starts with 'app_domain_' or currentRoute starts with 'app_hosting_' %}
+        <details class="nav-group" {% if isCloudRoute %}open{% endif %}>
+            <summary class="nav-link{% if isCloudRoute %} active{% endif %}">
+                <span class="nav-icon">☁</span>
+                <span class="nav-text">Cloud</span>
+                <span class="nav-caret" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="nav-submenu">
+                <a href="{{ path('app_domain_index') }}"
+                   class="nav-link{% if currentRoute starts with 'app_domain_' %} active{% endif %}"
+                   title="Domaines">
+                    <span class="nav-icon" aria-hidden="true">◉</span>
+                    <span class="nav-text">Domaines</span>
+                </a>
+                <a href="{{ path('app_hosting_index') }}"
+                   class="nav-link{% if currentRoute starts with 'app_hosting_' %} active{% endif %}"
+                   title="Hébergement">
+                    <span class="nav-icon" aria-hidden="true">▣</span>
+                    <span class="nav-text">Hébergement</span>
+                </a>
+            </div>
+        </details>
 
-        <a href="/telecom/subscriptions/" class="nav-link">
-            <span class="nav-icon">▣</span>
-            <span class="nav-text">Télécom</span>
-        </a>
+        {% set isTelecomRoute = currentRoute starts with 'app_telecom_' %}
+        <details class="nav-group" {% if isTelecomRoute %}open{% endif %}>
+            <summary class="nav-link{% if isTelecomRoute %} active{% endif %}">
+                <span class="nav-icon">▣</span>
+                <span class="nav-text">Télécom</span>
+                <span class="nav-caret" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="nav-submenu">
+                <a href="{{ path('app_telecom_subscription_index') }}"
+                   class="nav-link{% if currentRoute starts with 'app_telecom_subscription_' %} active{% endif %}"
+                   title="Abonnements">
+                    <span class="nav-icon" aria-hidden="true">▣</span>
+                    <span class="nav-text">Abonnements</span>
+                </a>
+                <a href="{{ path('app_telecom_operator_index') }}"
+                   class="nav-link{% if currentRoute starts with 'app_telecom_operator_' %} active{% endif %}"
+                   title="Opérateurs">
+                    <span class="nav-icon" aria-hidden="true">◉</span>
+                    <span class="nav-text">Opérateurs</span>
+                </a>
+            </div>
+        </details>
 
-        <a href="/materials/devices/" class="nav-link">
-            <span class="nav-icon">▤</span>
-            <span class="nav-text">Matériels</span>
-        </a>
+        {% set isMaterialRoute = currentRoute starts with 'app_device_' or currentRoute starts with 'app_department_' %}
+        <details class="nav-group" {% if isMaterialRoute %}open{% endif %}>
+            <summary class="nav-link{% if isMaterialRoute %} active{% endif %}">
+                <span class="nav-icon">▤</span>
+                <span class="nav-text">Matériels</span>
+                <span class="nav-caret" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="nav-submenu">
+                <a href="{{ path('app_device_index') }}"
+                   class="nav-link{% if currentRoute starts with 'app_device_' and not (currentRoute starts with 'app_device_category_') %} active{% endif %}"
+                   title="Équipements">
+                    <span class="nav-icon" aria-hidden="true">▤</span>
+                    <span class="nav-text">Équipements</span>
+                </a>
+                <a href="{{ path('app_device_category_index') }}"
+                   class="nav-link{% if currentRoute starts with 'app_device_category_' %} active{% endif %}"
+                   title="Catégories">
+                    <span class="nav-icon" aria-hidden="true">▧</span>
+                    <span class="nav-text">Catégories</span>
+                </a>
+                <a href="{{ path('app_department_index') }}"
+                   class="nav-link{% if currentRoute starts with 'app_department_' %} active{% endif %}"
+                   title="Départements">
+                    <span class="nav-icon" aria-hidden="true">▥</span>
+                    <span class="nav-text">Départements</span>
+                </a>
+            </div>
+        </details>
 
-        <a href="/materials/employees/" class="nav-link">
-            <span class="nav-icon">♙</span>
-            <span class="nav-text">Employés</span>
-        </a>
+        {% set isEmployeeRoute = currentRoute starts with 'app_employee_' %}
+        <details class="nav-group" {% if isEmployeeRoute %}open{% endif %}>
+            <summary class="nav-link{% if isEmployeeRoute %} active{% endif %}">
+                <span class="nav-icon">♙</span>
+                <span class="nav-text">Employés</span>
+                <span class="nav-caret" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="nav-submenu">
+                <a href="{{ path('app_employee_index') }}"
+                   class="nav-link{% if currentRoute starts with 'app_employee_' and currentRoute != 'app_employee_new' %} active{% endif %}"
+                   title="Liste des employés">
+                    <span class="nav-icon" aria-hidden="true">♙</span>
+                    <span class="nav-text">Liste des employés</span>
+                </a>
+                <a href="{{ path('app_employee_new') }}"
+                   class="nav-link{% if currentRoute == 'app_employee_new' %} active{% endif %}"
+                   title="Ajouter un employé">
+                    <span class="nav-icon" aria-hidden="true">＋</span>
+                    <span class="nav-text">Ajouter un employé</span>
+                </a>
+            </div>
+        </details>
 
-        <a href="/websites/" class="nav-link">
-            <span class="nav-icon">◎</span>
-            <span class="nav-text">Websites</span>
-        </a>
+        {% set isWebsiteRoute = currentRoute starts with 'app_website_' %}
+        <details class="nav-group" {% if isWebsiteRoute %}open{% endif %}>
+            <summary class="nav-link{% if isWebsiteRoute %} active{% endif %}">
+                <span class="nav-icon">◎</span>
+                <span class="nav-text">Websites</span>
+                <span class="nav-caret" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="nav-submenu">
+                <a href="{{ path('app_website_index') }}"
+                   class="nav-link{% if currentRoute starts with 'app_website_' and currentRoute != 'app_website_new' %} active{% endif %}"
+                   title="Sites surveillés">
+                    <span class="nav-icon" aria-hidden="true">◎</span>
+                    <span class="nav-text">Sites surveillés</span>
+                </a>
+                <a href="{{ path('app_website_new') }}"
+                   class="nav-link{% if currentRoute == 'app_website_new' %} active{% endif %}"
+                   title="Ajouter un site">
+                    <span class="nav-icon" aria-hidden="true">＋</span>
+                    <span class="nav-text">Ajouter un site</span>
+                </a>
+            </div>
+        </details>
 
         <div class="sidebar-bottom">
             <div class="sidebar-footer">
