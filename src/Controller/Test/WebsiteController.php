@@ -115,4 +115,50 @@ public function index(
             'form' => $form,
         ]);
     }
+
+#[Route('/schedule/{id}/edit', name: 'schedule_edit', methods: ['GET', 'POST'])]
+public function editSchedule(
+    WebsiteSchedule $schedule,
+    Request $request,
+    EntityManagerInterface $em
+): Response {
+    $website = $schedule->getWebsite();
+
+    $form = $this->createForm(WebsiteScheduleType::class, $schedule);
+    $form->handleRequest($request);
+
+    if ($form->isSubmitted() && $form->isValid()) {
+        $em->flush();
+
+        $this->addFlash('success', 'Horaire modifié avec succès.');
+
+        return $this->redirectToRoute('app_website_index');
+    }
+
+    return $this->render('website/schedule_edit.html.twig', [
+        'website' => $website,
+        'schedule' => $schedule,
+        'form' => $form,
+    ]);
+}
+
+#[Route('/schedule/{id}/delete', name: 'schedule_delete', methods: ['POST'])]
+public function deleteSchedule(
+    WebsiteSchedule $schedule,
+    Request $request,
+    EntityManagerInterface $em
+): Response {
+    if ($this->isCsrfTokenValid(
+        'delete_schedule_' . $schedule->getId(),
+        $request->request->get('_token')
+    )) {
+        $em->remove($schedule);
+        $em->flush();
+
+        $this->addFlash('success', 'Horaire supprimé avec succès.');
+    }
+
+    return $this->redirectToRoute('app_website_index');
+}
+
 }
