@@ -9,7 +9,7 @@
 <div class="page-heading">
     <div>
         <h1>Dashboard</h1>
-        <p>Bienvenue sur votre espace de Gestion</p>
+        <p>Retrouvez en un coup d’œil les ressources et activités de votre organisation.</p>
     </div>
 </div>
 
@@ -74,6 +74,9 @@
         <div class="module-description">
             Ressources Cloud enregistrées
         </div>
+        <a class="module-action" href="{{ path('app_domain_index') }}">
+            Explorer le Cloud <span aria-hidden="true">→</span>
+        </a>
     </div>
 
     <div class="module-card">
@@ -89,6 +92,9 @@
         <div class="module-description">
             Abonnements téléphoniques enregistrés
         </div>
+        <a class="module-action" href="{{ path('app_telecom_subscription_index') }}">
+            Voir les abonnements <span aria-hidden="true">→</span>
+        </a>
     </div>
 
     <div class="module-card">
@@ -106,6 +112,9 @@
         <div class="module-description">
             {{ totalEmployees }} employés enregistrés
         </div>
+        <a class="module-action" href="{{ path('app_device_index') }}">
+            Consulter l’inventaire <span aria-hidden="true">→</span>
+        </a>
     </div>
 
     <div class="module-card">
@@ -121,6 +130,9 @@
         <div class="module-description">
             Sites enregistrés pour la surveillance automatique.
         </div>
+        <a class="module-action" href="{{ path('app_website_index') }}">
+            Ouvrir la supervision <span aria-hidden="true">→</span>
+        </a>
     </div>
 
 </div>
