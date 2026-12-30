@@ -30,7 +30,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private string $email = '';
 
     #[ORM\Column]
-    #[Assert\NotBlank]
     private string $password = '';
 
     #[ORM\Column(type: Types::JSON)]

@@ -442,23 +442,30 @@
 
     <aside class="sidebar">
 
-        <a href="/dashbord" class="brand">
+        <a href="{{ path('app_dashbord') }}" class="brand" aria-label="Retour au dashboard">
             <div class="brand-logo">
                 <img src="{{ asset('images/aksam_assurances.png') }}"
                      alt="Aksam Assurances">
             </div>
+            <span class="brand-copy">
+                <strong>AKSAM</strong>
+                <small>Gestion informatique</small>
+            </span>
         </a>
+
+        {% set currentRoute = app.request.attributes.get('_route') %}
 
         <div class="nav-label">Menu principal</div>
 
-        <a href="/dashbord" class="nav-link">
+        <a href="{{ path('app_dashbord') }}"
+           class="nav-link{% if currentRoute == 'app_dashbord' %} active{% endif %}"
+           title="Dashboard">
             <span class="nav-icon">▦</span>
             <span class="nav-text">Dashboard</span>
         </a>
 
         <div class="nav-label">Gestion</div>
 
-        {% set currentRoute = app.request.attributes.get('_route') %}
         {% set isCloudRoute = currentRoute starts with 'app_domain_' or currentRoute starts with 'app_hosting_' %}
         <details class="nav-group" {% if isCloudRoute %}open{% endif %}>
             <summary class="nav-link{% if isCloudRoute %} active{% endif %}">
@@ -557,11 +564,13 @@
             </div>
         </details>
         {% if is_granted('ROLE_ADMIN') %}
-    <a href="{{ path('app_admin_user_index') }}">
-        <i class="bi bi-people"></i>
-        Gestion des utilisateurs
-    </a>
-{% endif %}
+            <a href="{{ path('app_admin_user_index') }}"
+               class="nav-link{% if currentRoute starts with 'app_admin_user_' %} active{% endif %}"
+               title="Gestion des utilisateurs">
+                <span class="nav-icon" aria-hidden="true">♙</span>
+                <span class="nav-text">Utilisateurs</span>
+            </a>
+        {% endif %}
 
         {% set isWebsiteRoute = currentRoute starts with 'app_website_' %}
         <details class="nav-group" {% if isWebsiteRoute %}open{% endif %}>

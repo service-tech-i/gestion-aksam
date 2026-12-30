@@ -40,7 +40,7 @@ class UserController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $role = $form->get('role')->getData();
+            $role = $form->get('roles')->getData();
             $plainPassword = $form->get('plainPassword')->getData();
 
             $user->setRoles([$role]);
@@ -73,7 +73,7 @@ class UserController extends AbstractController
             'require_password' => false,
         ]);
 
-        $form->get('role')->setData(
+        $form->get('roles')->setData(
             in_array('ROLE_ADMIN', $user->getRoles(), true)
                 ? 'ROLE_ADMIN'
                 : 'ROLE_USER'
@@ -82,7 +82,7 @@ class UserController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $role = $form->get('role')->getData();
+            $role = $form->get('roles')->getData();
             $plainPassword = $form->get('plainPassword')->getData();
 
             $user->setRoles([$role]);
