@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Enum\AlertTargetType;
 use App\Enum\ResourceType;
 use App\Form\ExpirationAlertPolicyType;
+use App\Repository\DomainRepository;
 use App\Repository\ExpirationAlertPolicyRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -21,6 +22,35 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 #[Route('/alerts')]
 class ExpirationAlertController extends AbstractController
 {
+    #[Route(
+        '/setup/domain',
+        name: 'app_alert_domain_select',
+        methods: ['GET']
+    )]
+    public function selectDomain(
+        Request $request,
+        DomainRepository $domainRepository
+    ): Response {
+        $domainId = $request->query->getInt('domain_id');
+
+        if ($domainId > 0) {
+            $domain = $domainRepository->find($domainId);
+
+            if (!$domain) {
+                throw $this->createNotFoundException('Domain not found.');
+            }
+
+            return $this->redirectToRoute('app_alert_setup', [
+                'type' => 'DOMAIN',
+                'id' => $domainId,
+            ]);
+        }
+
+        return $this->render('alert/select_domain.html.twig', [
+            'domains' => $domainRepository->findBy([], ['name' => 'ASC']),
+        ]);
+    }
+
     #[Route(
         '/setup/{type}/{id}',
         name: 'app_alert_setup',

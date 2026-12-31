@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Choose a Domain{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Setup Notifications</h1>
+    <p class="text-muted">Choose the domain to configure.</p>
+
+    {% if domains is empty %}
+        <div class="alert alert-info">
+            No domains registered.
+        </div>
+    {% else %}
+        <form method="get" action="{{ path('app_alert_domain_select') }}" class="card p-4">
+            <label for="domain_id" class="form-label">Domain</label>
+            <select id="domain_id" name="domain_id" class="form-select mb-3" required>
+                {% for domain in domains %}
+                    <option value="{{ domain.id }}">{{ domain.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary align-self-start">
+                Continue
+            </button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

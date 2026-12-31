@@ -1,7 +1,7 @@
 
 {% extends 'base.html.twig' %}
 
-{% block title %}Domains - IT Monitor Hub{% endblock %}
+{% block title %}Domains {% endblock %}
 
 {% block body %}
 <div class="container-fluid p-4">
@@ -12,9 +12,15 @@
             <p class="text-muted">Manage domain expiration dates</p>
         </div>
 
-        <a href="{{ path('app_domain_new') }}" class="btn btn-primary">
-            + Add Domain
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ path('app_alert_domain_select') }}" class="btn btn-outline-primary">
+                <i class="fas fa-bell"></i>
+                Setup Notifications
+            </a>
+            <a href="{{ path('app_domain_new') }}" class="btn btn-primary">
+                + Add Domain
+            </a>
+        </div>
         
     </div>
 
@@ -68,13 +74,6 @@
                         <td>
                             {{ domain.hosting ? domain.hosting.name : 'Non Attribue' }}
                         </td>
-                          <a href="{{ path('app_alert_setup', { type: 'DOMAIN',id: domain.id }) }}" 
-                                class="btn btn-primary">
-                                 <i class="fas fa-bell"></i>
-                                     Setup Notifications
-                        </a>
-
-
                         <td class="text-end">
                             <a href="{{ path('app_domain_edit', {id: domain.id}) }}"
                                class="btn btn-sm btn-outline-primary">
@@ -97,7 +96,7 @@
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="5" class="text-center text-muted p-4">
+                        <td colspan="6" class="text-center text-muted p-4">
                             No domains registered.
                         </td>
                     </tr>
