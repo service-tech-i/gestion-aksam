@@ -554,6 +554,19 @@ a:hover {
     font-size: 11px;
 }
 
+.website-action-button {
+    width: 90px;
+    min-height: 28px;
+    padding: 4px 5px;
+    font-size: 10px;
+}
+
+.website-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
 select,
 textarea {

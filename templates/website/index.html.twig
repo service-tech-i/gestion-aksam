@@ -122,17 +122,31 @@
                         </td>
 
                         <td>
-                            <a href="{{ path('app_website_edit', {
-                                id: website.id
-                            }) }}" class="btn btn-sm btn-warning">
-                                Modifier
-                            </a>
+                            <div class="website-actions">
+                                <a href="{{ path('app_website_edit', {
+                                    id: website.id
+                                }) }}" class="btn btn-sm btn-warning website-action-button">
+                                    Modifier
+                                </a>
 
-                            <a href="{{ path('app_website_schedule_new', {
-                                id: website.id
-                            }) }}" class="btn btn-sm btn-info">
-                                Ajouter horaire
-                            </a>
+                                <a href="{{ path('app_website_schedule_new', {
+                                    id: website.id
+                                }) }}" class="btn btn-sm btn-info website-action-button">
+                                    Ajouter horaire
+                                </a>
+
+                                <form method="post"
+                                      action="{{ path('app_website_delete', {id: website.id}) }}"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Supprimer ce site et tous ses horaires et historiques ?');">
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('delete_website_' ~ website.id) }}">
+                                    <button type="submit" class="btn btn-sm btn-danger website-action-button">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 {% else %}

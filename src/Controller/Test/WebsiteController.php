@@ -87,6 +87,27 @@ public function index(
         ]);
     }
 
+    #[Route('/{id}/delete', name: 'delete', methods: ['POST'])]
+    public function delete(
+        Website $website,
+        Request $request,
+        EntityManagerInterface $em
+    ): Response {
+        if (!$this->isCsrfTokenValid(
+            'delete_website_' . $website->getId(),
+            $request->request->get('_token')
+        )) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
+        $em->remove($website);
+        $em->flush();
+
+        $this->addFlash('success', 'Site supprimé avec succès.');
+
+        return $this->redirectToRoute('app_website_index');
+    }
+
     #[Route('/{id}/schedule/new', name: 'schedule_new')]
     public function addSchedule(
         Website $website,
